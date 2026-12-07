@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel checkout</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/checkout.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Hotel checkout</h1>
+    <p>Harbor House · $125.00 per night</p>
+    <form id="booking">
+      <label for="nights">Nights</label>
+      <input id="nights" name="nights" type="number" value="1" min="1" max="7" required>
+      <button>Continue to payment</button>
+    </form>
+    <section id="summary" aria-label="Booking summary" hidden>
+      <dl>
+        <dt>Nights</dt><dd id="night-count"></dd>
+        <dt>Total</dt><dd id="total"></dd>
+      </dl>
+      <form id="payment">
+        <label for="method">Test payment method</label>
+        <select id="method" name="token">
+          <option value="approved">Approved test method</option>
+          <option value="declined">Declined test method</option>
+        </select>
+        <button>Pay now</button>
+      </form>
+      <p id="confirmation" role="status" hidden></p>
+    </section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
